@@ -3933,7 +3933,8 @@ body.search-is-visible .s-header__search-inner {
 .hero__slide_CV::before {
     content          : "";
     display          : block;
-    background-color : #d9ffff;
+      /* Verlauf von oben nach unten */
+  background: linear-gradient(to right, #838788 0%, #ffffff 100%);
     width            : 50%;
     height           : 100%;
     position         : absolute;
@@ -4001,52 +4002,66 @@ body.search-is-visible .s-header__search-inner {
 }
 
 .hero__entry-text-CV {
-    width           : 100%;
-    display         : flex;
-    justify-content : left;
-    margin-left     : 10%;
-    margin-right    : 6rem;
-    padding-top     : calc(8.8rem + var(--vspace-3));
-    padding-bottom  : var(--vspace-4);
+    
+    margin-top: 15%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;   /* optional */
+  gap: clamp(1rem, 4vw, 4rem);
+  margin-left: 0;                  /* WICHTIG: kein Verschieben */
+  margin-right: 0;
+}
+.hero__entry-text-CV > *{
+  min-width: 0;                    /* verhindert Overflow/Überlappung */
 }
 
-.hero__entry-text-inner-CV {
-    z-index          : 2;
-    box-sizing       : border-box;
-    background-color : var(--slider-bg-color);
-    padding          : var(--vspace-1) 4rem var(--vspace-2) 6rem;
-    text-align       : left;
-    max-width        : 700px;
-    max-height       : calc(20 * var(--space));
-    overflow         : hidden;
-    position         : relative;
+
+
+.hero__entry-text-inner-CV{
+  
+    position: relative;
+  z-index: 2;
+
+  box-sizing: border-box;
+  background-color: transparent;
+  padding: clamp(1rem, 2.5vw, 2.5rem) clamp(1rem, 4vw, 4rem);
+  text-align: left;
+
+  /* WICHTIG: NICHT mit fit-content "schwimmen" lassen */
+  width: 100%;
+  max-width: 700px;
+
+  /* saubere Ausrichtung innerhalb der rechten Spalte */
+  margin: 0;               /* kein margin-left hack */
+  overflow: hidden;        /* verhindert, dass ::after/Content rausläuft */
+
+}
+.hero__entry-text-inner-CV{
+  align-self: flex-start; /* links oben in der eigenen Spalte */
 }
 
-.hero__entry-text-inner-CV::after {
-    content        : "";
-    display        : block;
-    position       : absolute;
-    top            : 0;
-    left           : 0;
-    right          : 0;
-    bottom         : 0;
-    width          : 100%;
-    height         : 100%;
-    background     : linear-gradient(180deg, rgba(249, 250, 251, 0) 95%, #f9fafb 100%);
-    pointer-events : none;
+
+.hero__entry-text-inner-CV::after{
+    color: white;
+  content: "";
+  position: absolute;
+  inset: 0; /* ersetzt top/left/right/bottom */
+  background: transparent;
+  pointer-events: none;
 }
 
 .hero__entry-text-summary{
     z-index          : 2;
     box-sizing       : border-box;
     background-color : transparent;
-    padding          : var(--vspace-1) 4rem var(--vspace-2) 6rem;
+    padding          : clamp(1rem, 2.5vw, 2.5rem) clamp(1rem, 4vw, 4rem);
     text-align       : left;
-    max-width        : 680px;
-    max-height       : calc(20 * var(--space));
-    overflow         : hidden;
+    width: fit-content;              /* passt sich am Inhalt an */
+    max-width: min(680px, 100%);     /* nie breiter als 700px oder Container */
+    max-height       : none;
+    overflow         : visbile;
     position         : relative;
-    margin-left: 10%;
+    margin-right: 2.5%;
 }
 
 
@@ -4582,7 +4597,7 @@ body.search-is-visible .s-header__search-inner {
  *
  * ------------------------------------------------------------------- */
 .s-footer {
-    background-color : var(--color-gray-4);
+    background-color : rgb(245, 245, 245);
     font-weight      : 300;
     padding-top      : var(--vspace-4_5);
     padding-bottom   : var(--vspace-3_5);
@@ -4925,6 +4940,61 @@ body.search-is-visible .s-header__search-inner {
     line-height   : 1.12;
     margin-top    : 0;
     margin-bottom : var(--vspace-1);
+}
+
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: #fefefe;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #888;
+
+  width: 80%;
+  height: auto;          /* passt sich dem Content an */
+  max-height: 80vh;      /* optional: nicht höher als Bildschirm */
+  overflow-y: auto;      /* optional: scrollt, wenn zu viel Inhalt */
+  box-sizing: border-box;/* padding zählt zur Größe */
+}
+
+/* The Close Button */
+.close {
+  color: #aaaaaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+
+#modal_link{
+
+
+        display        : inline-block;
+    font-size      : 1.1rem;
+    text-transform : uppercase;
+    letter-spacing : .15em;
+    color          : black;
+    border-bottom  : 1px solid transparent;
 }
 
 .entry__meta {
